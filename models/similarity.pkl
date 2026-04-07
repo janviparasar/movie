@@ -1,0 +1,20 @@
+import pickle
+import os
+
+# 1. Get the absolute path of this current file (recommender.py)
+# 2. Go up one level to 'backend'
+# 3. Go up another level to reach the ROOT 'movie-recommendation-system'
+BASE_DIR = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+
+# Build the paths to the models in the root directory
+movies_path = os.path.join(BASE_DIR, 'models', 'movie_list.pkl')
+sim_path = os.path.join(BASE_DIR, 'models', 'similarity.pkl')
+
+# Load the files
+try:
+    movies = pickle.load(open(movies_path, 'rb'))
+    similarity = pickle.load(open(sim_path, 'rb'))
+    print("✅ Models loaded successfully from:", movies_path)
+except FileNotFoundError:
+    print(f"❌ ERROR: Could not find models at {movies_path}. Did you run build_model.py?")
+    raise
